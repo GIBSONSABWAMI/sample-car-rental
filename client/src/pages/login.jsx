@@ -1,16 +1,32 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import "./Login.css";
 
 function Login() {
   const navigate = useNavigate();
-const handleSubmit = (e) => {
-  e.preventDefault();
+  const location = useLocation();
 
-  localStorage.setItem("isLoggedIn", "true");
+  const redirectTo = new URLSearchParams(location.search).get("redirect") || "/book";
 
-  navigate("/book");
-};
+  const [email, setEmail] = useState("");
+  const [fullName, setFullName] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+  
+    localStorage.setItem("isLoggedIn", "true");
+
+  
+    const existingUsers = JSON.parse(localStorage.getItem("fakeUsers")) || [];
+    const userExists = existingUsers.some((u) => u.email === email);
+    if (!userExists) {
+      existingUsers.push({ fullName, email, role: "User" });
+      localStorage.setItem("fakeUsers", JSON.stringify(existingUsers));
+    }
+
+    navigate(redirectTo);
+  };
 
   return (
     <div className="login-page">
@@ -19,8 +35,27 @@ const handleSubmit = (e) => {
         <p>Please enter your details to sign in.</p>
 
         <div className="input-group">
+          <label htmlFor="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            placeholder="John Doe"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="input-group">
           <label htmlFor="email">Email</label>
-          <input type="email" id="email" placeholder="hello@example.com" required />
+          <input
+            type="email"
+            id="email"
+            placeholder="hello@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
         </div>
 
         <div className="input-group">
@@ -28,18 +63,7 @@ const handleSubmit = (e) => {
           <input type="password" id="password" placeholder="••••••••" required />
         </div>
 
-        <div className="form-options">
-          <label className="remember-me">
-            <input type="checkbox" /> Remember me
-          </label>
-          <a href="#" className="forgot-password">Forgot password?</a>
-        </div>
-
         <button type="submit" className="login-button">Log In</button>
-
-        <p className="signup-link">
-          Don't have an account? <a href="#">Create one</a>
-        </p>
       </form>
     </div>
   );

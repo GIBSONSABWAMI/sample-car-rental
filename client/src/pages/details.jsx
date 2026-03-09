@@ -32,7 +32,7 @@ function Details() {
     {
       name: "Sports Coupe",
       img: "/coupe.png",
-      desc: "Fast and stylish sports car for enthusiasts.",
+      desc: "Fast and stylish sports car for enthusiasts. Perfect for weekend drives.",
       seats: 2,
       transmission: "Manual",
       fuel: "Petrol",

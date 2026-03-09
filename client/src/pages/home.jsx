@@ -2,12 +2,20 @@ import React from "react";
 import Header from "../components/Header";
 import Footer from "../components/footer";
 import "../style.css";
-
-import LuxurySUV from "../assets/luxury suv.png";
-import ExecutiveSedan from "../assets/executive.png";
-import SportsCoupe from "../assets/coupe.png";
+import { ShieldCheck, BadgeDollarSign, PhoneCall, Clock, CalendarDays, CalendarCheck } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 
 const Home = () => {
+
+  const fetchVehicles = async () => {
+    return JSON.parse(localStorage.getItem("fakeVehicles")) || [];
+  };
+
+  const { data: vehicles = [], isLoading } = useQuery({
+    queryKey: ["vehicles"],
+    queryFn: fetchVehicles,
+  });
+
   const bookCar = (carName) => {
     window.location.href = `/book?car=${encodeURIComponent(carName)}`;
   };
@@ -35,81 +43,79 @@ const Home = () => {
       <main>
         <section className="services">
           <h2>Services</h2>
-          <ul>
-            <li>Daily Rentals</li>
-            <li>Weekly Rentals</li>
-            <li>Monthly Rentals</li>
+          <ul className="services-list">
+            <li>
+              <Clock size={18} />
+              Daily Rentals
+            </li>
+            <li>
+              <CalendarDays size={18} />
+              Weekly Rentals
+            </li>
+            <li>
+              <CalendarCheck size={18} />
+              Monthly Rentals
+            </li>
           </ul>
         </section>
-         </main>
+      </main>
 
-        <section className="features">
-          <div className="container">
-            <h2>Why Rent With Us?</h2>
-            <div className="feature-grid">
-              <div className="feature-item">
-                <div className="icon">🛡️</div>
-                <h3>Fully Insured</h3>
-                <p>Drive with peace of mind. All our rentals include comprehensive insurance.</p>
+      <section className="features">
+        <div className="container">
+          <h2>Why Rent With Us?</h2>
+          <div className="feature-grid">
+            <div className="feature-item">
+              <div className="icon">
+                <ShieldCheck size={40} strokeWidth={1.5} />
               </div>
-              <div className="feature-item">
-                <div className="icon">📞</div>
-                <h3>24/7 Support</h3>
-                <p>Stuck somewhere? Our roadside assistance is available around the clock.</p>
+              <h3>Fully Insured</h3>
+              <p>Drive with peace of mind. All our rentals include comprehensive insurance.</p>
+            </div>
+
+            <div className="feature-item">
+              <div className="icon">
+                <PhoneCall size={40} strokeWidth={1.5} />
               </div>
-              <div className="feature-item">
-                <div className="icon">$</div>
-                <h3>Best Prices</h3>
-                <p>No hidden fees. We guarantee the most competitive rates in the market.</p>
+              <h3>24/7 Support</h3>
+              <p>Stuck somewhere? Our roadside assistance is available around the clock.</p>
+            </div>
+
+            <div className="feature-item">
+              <div className="icon">
+                <BadgeDollarSign size={40} strokeWidth={1.5} />
               </div>
+              <h3>Best Prices</h3>
+              <p>No hidden fees. We guarantee the most competitive rates in the market.</p>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="fleet">
-          <h2>Our Premium Fleet</h2>
-          <div className="fleet-container">
-            <div className="car-card">
-              <div className="car-img">
-                <img src={LuxurySUV} alt="Luxury SUV" />
+      <section className="fleet">
+        <h2>Available Premium Fleet</h2>
+        <div className="fleet-container">
+          {isLoading ? (
+            <p>Loading vehicles...</p>
+          ) : vehicles.length === 0 ? (
+            <p>No vehicles available at the moment.</p>
+          ) : (
+            vehicles.map((v, i) => (
+              <div key={i} className="car-card">
+                <div className="car-img">
+                  <img src={v.image} alt={v.name} />
+                </div>
+                <div className="car-info">
+                  <h3>{v.name}</h3>
+                  <p>Price: ${v.price}</p>
+                  <button className="btn-rent" onClick={() => bookCar(v.name)}>
+                    Rent Now
+                  </button>
+                </div>
               </div>
-              <div className="car-info">
-                <h3>Luxury SUV</h3>
-                <p>Spacious & Powerful</p>
-                <button className="btn-rent" onClick={() => bookCar("Luxury SUV")}>
-                  Rent Now
-                </button>
-              </div>
-            </div>
-
-            <div className="car-card">
-              <div className="car-img">
-                <img src={ExecutiveSedan} alt="Executive Sedan" />
-              </div>
-              <div className="car-info">
-                <h3>Executive Sedan</h3>
-                <p>Comfort & Style</p>
-                <button className="btn-rent" onClick={() => bookCar("Executive Sedan")}>
-                  Rent Now
-                </button>
-              </div>
-            </div>
-
-            <div className="car-card">
-              <div className="car-img">
-                <img src={SportsCoupe} alt="Sports Coupe" />
-              </div>
-              <div className="car-info">
-                <h3>Sports Coupe</h3>
-                <p>Speed & Performance</p>
-                <button className="btn-rent" onClick={() => bookCar("Sports Coupe")}>
-                  Rent Now
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-      
+            ))
+          )}
+        </div>
+      </section>
 
       <Footer />
     </>

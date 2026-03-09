@@ -5,6 +5,8 @@ import Book from "./pages/book";
 import Contact from "./pages/contact";
 import Login from "./pages/login";
 import AboutUs from "./pages/aboutus";
+import Admin from "./pages/admin";
+import Loginadmin from "./pages/loginadmin";
 
 function App() {
   return (
@@ -16,12 +18,11 @@ function App() {
         <Route path="/details" element={<Details />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/book" element={<Book />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="/admin-login" element={<Loginadmin />} />
       </Routes>
     </Router>
   );
 }
 
 export default App;
-
-
-
