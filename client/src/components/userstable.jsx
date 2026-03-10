@@ -1,11 +1,15 @@
 import React, { useState } from "react";
 import Modal from "./modal";
+import { useSelector, useDispatch } from "react-redux";
+import { editUser, deleteUser } from "../Redux/usersSlice";
 
-export default function UsersTable({ users = [], setUsers }) {
+export default function UsersTable() {
+  const users = useSelector((state) => state.users.list);
+  const dispatch = useDispatch();
+
   const [editIndex, setEditIndex] = useState(null);
   const [editForm, setEditForm] = useState({ fullName: "", email: "", role: "" });
   const [deleteIndex, setDeleteIndex] = useState(null);
-
 
   const openEditModal = (index) => {
     setEditIndex(index);
@@ -17,21 +21,14 @@ export default function UsersTable({ users = [], setUsers }) {
   };
 
   const submitEditForm = () => {
-    const updatedUsers = [...users];
-    updatedUsers[editIndex] = { ...updatedUsers[editIndex], ...editForm };
-    localStorage.setItem("fakeUsers", JSON.stringify(updatedUsers));
-    setUsers(updatedUsers);
+    dispatch(editUser({ index: editIndex, user: editForm }));
     setEditIndex(null);
   };
 
-  
   const openDeleteModal = (index) => setDeleteIndex(index);
 
-
   const confirmDelete = () => {
-    const updatedUsers = users.filter((_, i) => i !== deleteIndex);
-    localStorage.setItem("fakeUsers", JSON.stringify(updatedUsers));
-    setUsers(updatedUsers);
+    dispatch(deleteUser(deleteIndex));
     setDeleteIndex(null);
   };
 
